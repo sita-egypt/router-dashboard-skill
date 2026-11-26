@@ -40,11 +40,72 @@ On macOS or Linux: `cp -r router-dashboard-skill/router-dashboard ~/.claude/skil
 
 **Claude.ai:** zip the `router-dashboard` folder and upload it under **Settings → Capabilities → Skills**.
 
-Then just ask, for example:
+## How to ask: the best prompt
 
-> I have the home-wifi-dashboard repo but my router is a ZTE F670L. Can you make it work?
+Open Claude Code in the folder where you cloned **home-wifi-dashboard**, on a PC connected to your router, and paste
+this. Fill in the parts in `<angle brackets>`:
 
-> Connect to my router at 192.168.1.1 and show me who's on my Wi-Fi and how fast my line is.
+```text
+Use the router-dashboard skill to make home-wifi-dashboard work with my router.
+
+My router:
+- Brand and model: <e.g. ZTE F670L>   (printed on the sticker under the router)
+- Firmware version: <e.g. V9.0.10P1N3> (shown on the router's status or device-info page, if you know it)
+- Admin address: <e.g. 192.168.1.1>
+- Internet type: <fiber / DSL / 4G / cable>
+
+What I want on the dashboard: <e.g. live speed, connected devices, line signal; or "everything the router can give">
+
+How we'll work:
+- I'm connected to this router right now and can open its admin page in Chrome or Edge.
+- I will log in myself when you ask. Don't ask me for my password in the chat.
+- Read-only: don't change any router setting without asking me first.
+- Start by identifying the router with the probe script, then tell me what you found and the plan before writing code.
+- Keep the Huawei support working, and add tests with invented data only.
+```
+
+**Why this works:**
+
+| Part | Why it helps |
+|---|---|
+| **Model and firmware** | Claude can match your router to a family it already knows. Firmware matters, because page layouts change between versions. |
+| **Address and internet type** | It probes the right address and knows which line readings to look for: fiber light level, DSL noise margin or 4G signal. |
+| **What you want** | It switches on only what your router can actually provide, and tells you plainly what it can't. |
+| **"I'm connected and will log in myself"** | Claude can probe the router and walk you through capturing its login in DevTools, without your password ever entering the chat. |
+| **Read-only, plan first** | Nothing on the router changes by surprise, and you see the plan before any code is written. |
+
+**Don't** paste your router password into the chat. If you already did, change it on the router.
+
+### Shorter prompts for other jobs
+
+**Not at the router right now** (plan only):
+
+```text
+Use the router-dashboard skill. My friend has a <brand model> at <address> on <fiber/DSL/4G>.
+We're not near it, so write plan.md with exactly what to capture and test when we're there. Don't ask for the password.
+```
+
+**Something stopped working after a router update:**
+
+```text
+Use the router-dashboard skill. The dashboard stopped showing <devices / speed / signal> after my <brand model>
+updated its firmware. I'm connected now. Find what changed on the router's pages and fix the parser, read-only.
+```
+
+**A new dashboard, not the home one** (several routers or an office):
+
+```text
+Use the router-dashboard skill to build a new live dashboard for <describe the setup, e.g. main router + DSL modem
++ 4G backup box, with addresses>. Show <what you want>. It should run on this PC only, keep passwords encrypted,
+and never change router settings.
+```
+
+**Just identify my router:**
+
+```text
+Use the router-dashboard skill to identify my router at <address> without logging in, and tell me what the dashboard
+could read from it.
+```
 
 ## Try the probe on its own
 
