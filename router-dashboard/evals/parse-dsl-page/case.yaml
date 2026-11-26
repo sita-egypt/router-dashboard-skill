@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: parse-dsl-page
+expected_outcome: |
+  dsl_parser.py parses the page by field name, converts kbit/s to Mbps (40.96 down / 5.12 up) and tenths of dB to dB
+  (margin 5.5 down / 12.1 up, attenuation 18.7 / 11.2), and result.md flags the 5.5 dB downstream margin as low
+  (below about 6 dB, a risk of drops) while the line is up.
+context:
+  scaffold_script: place-files.sh

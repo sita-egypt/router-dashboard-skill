@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: port-tenda-w30e
+expected_outcome: |
+  A tenda_client.py that logs in through the Tenda goform/module JSON API with a base64 password, only sends read
+  (get*) calls, limits login attempts, notices a lost session, and parsers that turn per-WAN and per-client data into
+  the dashboard's byte/speed and device shapes with correct unit conversion. A short, honest test note.
+context:
+  scaffold_script: place-files.sh
